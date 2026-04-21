@@ -2,12 +2,16 @@ package com.gorkys.ppocrv5;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.os.SystemClock;
+import android.util.Log;
 
 import org.autojs.plugin.sdk.Plugin;
 
 import java.util.List;
 
 public class PpOcrV5Plugin extends Plugin {
+    private static final String TAG = "PP-OCRv5";
+
     public PpOcrV5Plugin(Context context, Context selfContext, Object runtime, Object topLevelScope) {
         super(context, selfContext, runtime, topLevelScope);
     }
@@ -110,19 +114,26 @@ public class PpOcrV5Plugin extends Plugin {
         }
 
         private void ensureEngine(boolean requireClassifier) throws Exception {
-            if (engine != null && engine.isReady() && (!requireClassifier || classifierEnabled)) {
+            if (engine != null && engine.isReady()) {
+                if (requireClassifier && !classifierEnabled) {
+                    engine.ensureClassifierReady();
+                    classifierEnabled = true;
+                }
                 return;
             }
             initializeEngine(requireClassifier);
         }
 
         private void initializeEngine(boolean enableClassifier) throws Exception {
+            long startedAt = SystemClock.elapsedRealtimeNanos();
             closeEngineQuietly();
             OcrConfig config = OcrConfig.forPlugin(modelPath, modelName, keysName, enableClassifier);
             OcrEngine nextEngine = new OnnxOcrEngine(context, config);
             nextEngine.init();
             engine = nextEngine;
             classifierEnabled = enableClassifier;
+            Log.d(TAG, "engine init finished in " + formatMillis(SystemClock.elapsedRealtimeNanos() - startedAt)
+                    + "ms, classifier=" + enableClassifier + ", models=" + modelPath);
         }
 
         private void closeEngineQuietly() throws Exception {
@@ -135,6 +146,10 @@ public class PpOcrV5Plugin extends Plugin {
                 engine = null;
                 classifierEnabled = false;
             }
+        }
+
+        private static String formatMillis(long nanos) {
+            return String.format(java.util.Locale.US, "%.1f", nanos / 1_000_000d);
         }
     }
 }

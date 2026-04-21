@@ -7,6 +7,8 @@ import java.util.List;
 interface OcrEngine extends AutoCloseable {
     void init() throws Exception;
 
+    void ensureClassifierReady() throws Exception;
+
     boolean isReady();
 
     String getBackendName();
