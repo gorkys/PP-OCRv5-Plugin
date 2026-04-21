@@ -1,0 +1,15 @@
+.gradle/
+.gradle-user/
+build/
+app/build/
+local.properties
+captures/
+*.iml
+.idea/
+.signing/
+.downloads/
+.tmp/
+.tools/
+output/
+PaddleOcrV4/
+*.apk

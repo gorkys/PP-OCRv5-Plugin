@@ -1,0 +1,2 @@
+rootProject.name = 'ppocrv5-autojs-plugin'
+include ':app'

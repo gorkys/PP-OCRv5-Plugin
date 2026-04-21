@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.gorkys.ppocrv5">
+
+    <application
+        android:extractNativeLibs="true"
+        android:hasCode="true"
+        android:label="PP-OCRv5 Plugin">
+        <meta-data
+            android:name="org.autojs.plugin.sdk.registry"
+            android:value="com.gorkys.ppocrv5.PpOcrV5PluginRegistry" />
+    </application>
+
+</manifest>
